@@ -80,7 +80,9 @@ services:
       - airflow_postgres_data:/var/lib/postgresql/data
 
   airflow-init:
-    image: apache/airflow:2.8.1-python3.10
+    build:
+      context: .
+      dockerfile: Dockerfile.airflow
     container_name: airflow_init
     depends_on:
       - airflow-postgres
@@ -103,7 +105,9 @@ services:
           --email admin@example.com
 
   airflow-webserver:
-    image: apache/airflow:2.8.1-python3.10
+    build:
+      context: .
+      dockerfile: Dockerfile.airflow
     container_name: airflow_webserver
     restart: always
     user: "0:0"
@@ -124,7 +128,9 @@ services:
     command: webserver
 
   airflow-scheduler:
-    image: apache/airflow:2.8.1-python3.10
+    build:
+      context: .
+      dockerfile: Dockerfile.airflow
     container_name: airflow_scheduler
     restart: always
     user: "0:0"
